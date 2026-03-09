@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="mb-3">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username">
+    </div>
+    <button id="store-btn">Store</button>
+    <button id="retrieve-btn">Retrieve</button>
+    <button id="remove-btn">Remove</button>
+
+    <script>
+        let usernameInput = document.getElementById("username");
+        let storeBtn = document.getElementById("store-btn");
+        let retrieveBtn = document.getElementById("retrieve-btn");
+        let removeBtn = document.getElementById("remove-btn");
+
+        storeBtn.addEventListener("click", function() {
+            localStorage.setItem("username", usernameInput.value);
+            
+        });
+
+        retrieveBtn.addEventListener("click", function() {
+            console.log("Retrieving username:");
+            usernameInput.value = localStorage.getItem("username");
+
+        });
+
+        removeBtn.addEventListener("click", function() {
+            localStorage.removeItem("username");
+            usernameInput.value = "";
+        });
+    </script>
+</body>
+</html>
